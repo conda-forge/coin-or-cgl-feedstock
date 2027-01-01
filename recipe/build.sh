@@ -54,3 +54,11 @@ make -j "${CPU_COUNT}"
 #fi
 
 make install
+
+# cgl_addlibs.txt mixes a backslash prefix (from `$(CYGPATH_W) @abs_lib_dir@`
+# in the MSVC install hook) with forward-slash paths (from the --with-...-lib
+# paths above). rattler-build rejects files containing the build prefix in both
+# forms, so normalize to forward slashes.
+if [[ "${target_platform}" == win-* ]]; then
+  sed -i 's|\\|/|g' "${USE_PREFIX}/share/coin/doc/Cgl/cgl_addlibs.txt"
+fi
