@@ -12,7 +12,7 @@ source:
     - patches/0002-Patch-for-downstream.patch
 
 build:
-  number: 1
+  number: 2
   run_exports:
     - {{ pin_subpackage("coin-or-cgl", min_pin='x.x', max_pin='x.x') }}
 
@@ -23,7 +23,7 @@ requirements:
     - {{ stdlib('c') }}
     - {{ compiler('cxx') }}
     - {{ compiler('fortran') }}  # [unix]
-    - pkg-config  # [unix]
+    - pkgconf  # [unix]
     - make  # [unix]
     - m2-make  # [win]
     - m2-pkg-config  # [win]
@@ -76,3 +76,4 @@ extra:
   recipe-maintainers:
     - wolfv
     - tkralphs
+    - jschueller
