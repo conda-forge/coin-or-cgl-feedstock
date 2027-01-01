@@ -83,8 +83,8 @@ echo Setting up configuration
 setup_conda_rc "%FEEDSTOCK_ROOT%" "%RECIPE_ROOT%" "%CONFIG_FILE%"
 if !errorlevel! neq 0 exit /b !errorlevel!
 echo Running build setup
-CALL run_conda_forge_build_setup
-
+:: Overriding global run_conda_forge_build_setup_win with local copy.
+CALL recipe\run_conda_forge_build_setup_win
 
 if !errorlevel! neq 0 exit /b !errorlevel!
 
