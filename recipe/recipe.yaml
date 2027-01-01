@@ -1,0 +1,91 @@
+schema_version: 1
+
+context:
+  version: "0.60.11"
+
+package:
+  name: coin-or-cgl
+  version: ${{ version }}
+
+source:
+  url: https://github.com/coin-or/Cgl/archive/releases/${{ version }}.tar.gz
+  sha256: 2d57d139c6b777724d7ce7022f58274a8ea7deac8c68973f0ca10a2c78b537c0
+  patches:
+    - 0001-Patch-for-downstream.patch
+    - 0002-Patch-for-downstream.patch
+
+build:
+  number: 0
+
+requirements:
+  build:
+    - if: unix
+      then: gnuconfig
+    - ${{ compiler('c') }}
+    - ${{ stdlib('c') }}
+    - ${{ compiler('cxx') }}
+    - if: unix
+      then:
+        - ${{ compiler('fortran') }}
+        - pkgconf
+        - make
+    - if: win
+      then:
+        - m2-make
+        - m2-pkg-config
+        - m2-grep
+        - m2-sed
+        - m2-bash
+        - m2-base
+  host:
+    - coin-or-utils
+    - coin-or-osi
+    - coin-or-clp
+    - if: unix
+      then:
+        - blas-devel
+        - libblas
+        - libcblas
+        - liblapack
+        - liblapacke
+    - if: win
+      then: mkl-devel
+    - zlib
+    - bzip2
+  run_exports:
+    - ${{ pin_subpackage('coin-or-cgl', lower_bound='x.x', upper_bound='x.x') }}
+  run_constraints:
+    - coincbc * *_metapackage
+
+tests:
+  - package_contents:
+      include:
+        - coin/CglAllDifferent.hpp
+      lib:
+        - if: unix
+          then:
+            - Cgl
+      files:
+        - if: win
+          then:
+            - Library/lib/libCgl.lib
+
+about:
+  homepage: https://projects.coin-or.org/Cgl
+  repository: https://github.com/coin-or/Cgl
+  license: EPL-2.0
+  license_family: OTHER
+  license_file: LICENSE
+  summary: COIN-OR Cut Generation Library (Cgl)
+  description: |
+    The COIN-OR Cut Generation Library (Cgl) is a collection of cut generators
+    that can be used with other COIN-OR packages that make use of cuts, such as,
+    among others, the linear solver Clp or the mixed integer linear programming
+    solvers Cbc or BCP. Cgl uses the abstract class OsiSolverInterface (see Osi)
+    to use or communicate with a solver. It does not directly call a solver.
+
+extra:
+  recipe-maintainers:
+    - wolfv
+    - tkralphs
+    - jschueller
