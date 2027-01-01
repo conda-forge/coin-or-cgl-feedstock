@@ -16,4 +16,5 @@ set "CONDA_BLD_PATH=%REPO_ROOT%\.rattler-build-bld"
 if not exist "%CONDA_BLD_PATH%\" mkdir "%CONDA_BLD_PATH%"
 if errorlevel 1 exit /b %ERRORLEVEL%
 echo Using Cgl build output directory: %CONDA_BLD_PATH%
+set "EXTRA_CB_OPTIONS=%EXTRA_CB_OPTIONS% --keep-build"
 exit /b 0
