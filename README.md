@@ -17,7 +17,6 @@ among others, the linear solver Clp or the mixed integer linear programming
 solvers Cbc or BCP. Cgl uses the abstract class OsiSolverInterface (see Osi)
 to use or communicate with a solver. It does not directly call a solver.
 
-
 Current build status
 ====================
 
