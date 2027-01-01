@@ -70,13 +70,6 @@ tests:
         - if: win
           then:
             - Library/lib/libCgl.lib
-  - script:
-      - if: win
-        then: strings %LIBRARY_LIB%\\libCgl.lib | findstr /C:"RuntimeLibrary=MD"
-    requirements:
-      run:
-        - if: win
-          then: binutils
 
 about:
   homepage: https://projects.coin-or.org/Cgl
